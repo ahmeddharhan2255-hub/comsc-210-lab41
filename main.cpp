@@ -98,7 +98,8 @@ int main(){
                 }
             }
                 break;
-            case(2):
+            case(2):{
+                
                 Node* newNode = new Node;
 
                 cout << "Enter Song ID: ";
@@ -114,8 +115,23 @@ int main(){
                 cin >> newNode->data.year;
 
 
-                
+                newNode->next = nullptr;
+                newNode->prev = tail;
+
+                if(head == nullptr){
+                    head = newNode;
+                    tail = newNode;
+                }
+                else{
+                    tail->next = newNode;
+                    tail = newNode;
+                }
+
+                cout << "Song successfully added to playlist!" << endl;
+
+            }
                 break;
+
             case(3):
                 cout << "Coming soon!" << endl;
                 break;
