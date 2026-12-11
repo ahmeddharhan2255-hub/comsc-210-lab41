@@ -82,6 +82,7 @@ int main(){
         switch(CHOICE){
             case(1):{
                 int ID;
+                char answer;
                 cout << "Enter Song ID (100-119): ";
                 cin >> ID;
                 cout << endl;
@@ -96,6 +97,14 @@ int main(){
                 }
                 else{
                     cout << "Invalid ID entered! Song Not Found!" << endl;
+                }
+
+                cout << "Did you recently listen to this song? (Yes/No): ";
+                cin >> answer;
+
+                if(answer == 'Yes' || 'yes'){
+                    recentSongs.push(it->second);
+                    cout << "Song added to Recently Listened List" << endl;
                 }
             }
                 break;
@@ -158,8 +167,29 @@ int main(){
                 }
             }
                 break;
-            case(4):
-                cout << "Coming soon!" << endl;
+            case(4):{
+
+                if(recentSongs.empty()){
+                    cout << "No songs recently listened to" << endl;
+                }
+                else{
+
+                    cout << "Recently Listened Songs: " << endl;
+
+                    stack<Song> temp = recentSongs;
+
+                    while(!temp.empty()){
+                        cout << "Song ID: " << temp.top().songID << endl;
+                        cout << "Name: " << temp.top().name << endl;
+                        cout << "Artist: " << temp.top().artist << endl;
+                        cout << "Year Released: " << temp.top().year << endl;
+
+                        cout << "----------------" << endl;
+
+                        temp.pop();
+                    }
+                }
+            }
                 break;
             case(5):
                 cout << "Coming soon!" << endl;
