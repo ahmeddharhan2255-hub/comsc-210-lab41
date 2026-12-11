@@ -5,6 +5,7 @@
 #include <queue>
 #include <unordered_map>
 #include <fstream>
+#include <stack>
 #include <string>
 
 using namespace std;
@@ -27,7 +28,7 @@ int main(){
 
     int CHOICE = 0;
     unordered_map<int, Song> hash_table;
-    list<Song> playlist;
+    stack<Song> recentSongs;
 
     Node* head = nullptr;
     Node* tail = nullptr;
@@ -104,16 +105,16 @@ int main(){
 
                 cout << "Enter Song ID: ";
                 cin >> newNode->data.songID;
+                cin.ignore();
 
                 cout << "Enter Song Name: ";
-                cin >> newNode->data.name;
+                getline(cin, newNode->data.name);
 
                 cout << "Enter Artist: ";
-                cin >> newNode->data.artist;
+                getline(cin, newNode->data.artist);
 
-                cout << "Enter Year Release Date";
+                cout << "Enter Year Released: ";
                 cin >> newNode->data.year;
-
 
                 newNode->next = nullptr;
                 newNode->prev = tail;
@@ -145,7 +146,7 @@ int main(){
                     while(current != nullptr){
 
                         cout << "Song ID: " << current->data.songID << endl;
-                        cout << "Name" << current->data.name << endl;
+                        cout << "Name: " << current->data.name << endl;
                         cout << "Artist: " << current->data.artist << endl;
                         cout << "Year Released: " << current->data.year << endl;
 
@@ -163,10 +164,18 @@ int main(){
             case(5):
                 cout << "Coming soon!" << endl;
                 break;
-            case(6):
-                cout << "Exiting Playlist!" << endl;
-                return 0;
+            case(6):{
+                Node* current = head;
 
+                while(current != nullptr){
+                    Node* nextNode = current->next;
+                    delete current;
+                    current = nextNode;
+                }
+
+                cout << "Exiting playlist" << endl;
+                return 0;
+            }
             default:
                 cout << "You entered an invalid choice! Try Again" << endl;
                 break;
