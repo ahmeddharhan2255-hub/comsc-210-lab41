@@ -99,7 +99,21 @@ int main(){
             }
                 break;
             case(2):
-                cout << "Coming soon!" << endl;
+                Node* newNode = new Node;
+
+                cout << "Enter Song ID: ";
+                cin >> newNode->data.songID;
+
+                cout << "Enter Song Name: ";
+                cin >> newNode->data.name;
+
+                cout << "Enter Artist: ";
+                cin >> newNode->data.artist;
+
+                cout << "Enter Year Release Date";
+                cin >> newNode->data.year;
+
+                
                 break;
             case(3):
                 cout << "Coming soon!" << endl;
