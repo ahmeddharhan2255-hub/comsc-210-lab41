@@ -94,17 +94,16 @@ int main(){
                     cout << "Name:" << it->second.name << endl;
                     cout << "Artist: " << it->second.artist << endl;
                     cout << "Year Released: " << it->second.year << endl;
+
+                    cout << "Did you recently listen to this song? (Y/N): ";
+                    cin >> answer;
+                    if(answer == 'Y' || answer == 'y'){
+                        recentSongs.push(it->second);
+                        cout << "Song added to Recently Listened List" << endl;
+                    }
                 }
                 else{
                     cout << "Invalid ID entered! Song Not Found!" << endl;
-                }
-
-                cout << "Did you recently listen to this song? (Yes/No): ";
-                cin >> answer;
-
-                if(answer == 'Yes' || 'yes'){
-                    recentSongs.push(it->second);
-                    cout << "Song added to Recently Listened List" << endl;
                 }
             }
                 break;
