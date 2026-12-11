@@ -99,7 +99,7 @@ int main(){
             }
                 break;
             case(2):{
-                
+
                 Node* newNode = new Node;
 
                 cout << "Enter Song ID: ";
@@ -132,8 +132,30 @@ int main(){
             }
                 break;
 
-            case(3):
-                cout << "Coming soon!" << endl;
+            case(3):{
+
+                if(head == nullptr){
+                    cout << "Playlist is empty!" << endl;
+                }
+                else{
+                    Node* current = head;
+
+                    cout << "\nYour Playlist: " << endl;
+
+                    while(current != nullptr){
+
+                        cout <<
+                        cout << 
+                        cout <<
+                        cout << 
+
+                        cout << 
+
+                        current = current->next;
+
+                    }
+                }
+            }
                 break;
             case(4):
                 cout << "Coming soon!" << endl;
