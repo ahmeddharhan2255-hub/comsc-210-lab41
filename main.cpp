@@ -144,12 +144,12 @@ int main(){
 
                     while(current != nullptr){
 
-                        cout <<
-                        cout << 
-                        cout <<
-                        cout << 
+                        cout << "Song ID: " << current->data.songID << endl;
+                        cout << "Name" << current->data.name << endl;
+                        cout << "Artist: " << current->data.artist << endl;
+                        cout << "Year Released: " << current->data.year << endl;
 
-                        cout << 
+                        cout << "------------------" << endl;
 
                         current = current->next;
 
