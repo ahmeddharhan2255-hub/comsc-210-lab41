@@ -17,14 +17,23 @@ struct Song{
     int year;
 };
 
+struct Node{
+    Song data;
+    Node* next;
+    Node* prev;
+};
+
 int main(){
 
     int CHOICE = 0;
+    unordered_map<int, Song> hash_table;
+    list<Song> playlist;
+
+    Node* head = nullptr;
+    Node* tail = nullptr;
 
     //File Reading into Hash Table
     ifstream file("records.txt");
-
-    unordered_map<int, Song> hash_table;
 
     if(!file.is_open()){
         cout << "Error! File could not be opened" << endl;
