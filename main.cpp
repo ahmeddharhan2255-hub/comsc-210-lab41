@@ -1,0 +1,114 @@
+//COMSC-210 | Lab 40 | Ahmad Dharhan
+
+#include <iostream>
+#include <algorithm>
+#include <queue>
+#include <unordered_map>
+#include <fstream>
+#include <string>
+
+using namespace std;
+
+//Struct Definition
+struct Song{
+    int songID;
+    string name;
+    string artist;
+    int year;
+};
+
+int main(){
+
+    int CHOICE = 0;
+
+    //File Reading into Hash Table
+    ifstream file("records.txt");
+
+    unordered_map<int, Song> hash_table;
+
+    if(!file.is_open()){
+        cout << "Error! File could not be opened" << endl;
+        return 1;
+    }
+
+    string line;
+    Song s;
+
+    //Using a temp class to read data in hash table
+    while(file >> s.songID){
+        file.ignore();
+
+        getline(file, s.name, ',' );
+        getline(file, s.artist,',');
+
+        file >> s.year;
+
+        hash_table[s.songID] = s;
+    }
+
+    while(CHOICE != 6){
+        cout << "-----------------" << endl;
+        cout << "PlayList Options" << endl;
+        cout << "-----------------" << endl;
+        
+        cout << "1. Look Up Song" << endl;
+        cout << "2. Add Song" << endl;
+        cout << "3. View Playlist" << endl;
+        cout << "4. View Recently Listened To Songs" << endl;
+        cout << "5. View Upcoming Songs" << endl;
+        cout << "6. END" << endl;
+
+        cout << "Enter Choice: ";
+        cin >> CHOICE;
+
+        while(cin.fail()){
+            cin.clear();
+            cin.ignore(1000,'\n');
+
+            cout << "Invalid input: Enter a number! ";
+            cin >> CHOICE;
+        }
+
+        switch(CHOICE){
+            case(1):{
+                int ID;
+                cout << "Enter Song ID (100-119): ";
+                cin >> ID;
+                cout << endl;
+
+                auto it = hash_table.find(ID);
+
+                if(it != hash_table.end()){
+                    cout << "Song Found!" << endl;
+                    cout << "Name:" << it->second.name << endl;
+                    cout << "Artist: " << it->second.artist << endl;
+                    cout << "Year Released: " << it->second.year << endl;
+                }
+                else{
+                    cout << "Invalid ID entered! Song Not Found!" << endl;
+                }
+            }
+                break;
+            case(2):
+                cout << "Coming soon!" << endl;
+                break;
+            case(3):
+                cout << "Coming soon!" << endl;
+                break;
+            case(4):
+                cout << "Coming soon!" << endl;
+                break;
+            case(5):
+                cout << "Coming soon!" << endl;
+                break;
+            case(6):
+                cout << "Exiting Playlist!" << endl;
+                return 0;
+
+            default:
+                cout << "You entered an invalid choice! Try Again" << endl;
+                break;
+        }
+    }
+
+}
